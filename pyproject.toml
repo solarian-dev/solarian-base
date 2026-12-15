@@ -1,0 +1,38 @@
+[project]
+name = "solarian-base"
+version = "0.1.0"
+description = "Solarian Base for solarian projects: login, link, deploy, train on cloud GPUs, and experiment tracking."
+authors = [
+    {name = "Raul Garreta", email = "raul@solarian.dev"}
+]
+readme = "README.md"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+requires-python = ">=3.10"
+dependencies = [
+    "solarian>=0.1.0",
+    "requests>=2.31",
+    "pathspec>=0.11",
+    "psutil>=5.9",
+    # Provides the pynvml module the System charts read GPUs through.
+    "nvidia-ml-py>=12.535",
+]
+
+[project.entry-points."solarian.commands"]
+base = "solarian_base.commands.base:BaseCloudCommand"
+
+[project.entry-points."solarian.trackers"]
+solarian_base = "solarian_base.tracker:SolarianBaseTracker"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["solarian_base*"]
+
+[tool.setuptools.package-data]
+solarian_base = ["skills/**/*.md"]
